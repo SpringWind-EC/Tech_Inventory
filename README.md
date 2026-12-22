@@ -25,9 +25,23 @@ The Spring Boot project targets Java 17. Application code lives in
 [`server/src/main/resources/`](server/src/main/resources/), and tests in
 [`server/src/test/java/`](server/src/test/java/).
 
-With JDK 17 or later, use the included Maven wrapper from PowerShell.
+With PostgreSQL running locally, create an empty database and load
+[`SQLTABLE.sql`](SQLTABLE.sql) once from the repository root. Replace
+`postgres` with your PostgreSQL username if needed.
 
 ```powershell
+createdb -h localhost -U postgres tech_inventory
+psql -h localhost -U postgres -d tech_inventory -v ON_ERROR_STOP=1 -f SQLTABLE.sql
+```
+
+The server and its Spring context test both need a database connection.
+Set these variables in your PowerShell session, then use the Maven wrapper
+with JDK 17 or later.
+
+```powershell
+$env:SPRING_DATASOURCE_URL = "jdbc:postgresql://localhost:5432/tech_inventory"
+$env:SPRING_DATASOURCE_USERNAME = "postgres"
+$env:SPRING_DATASOURCE_PASSWORD = (Get-Credential -UserName $env:SPRING_DATASOURCE_USERNAME -Message "PostgreSQL login").GetNetworkCredential().Password
 cd server
 .\mvnw.cmd test
 .\mvnw.cmd spring-boot:run
