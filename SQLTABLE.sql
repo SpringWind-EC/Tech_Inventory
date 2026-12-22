@@ -12,7 +12,9 @@ CREATE TABLE Warehouse (
     id INT PRIMARY KEY,
     warehouseName VARCHAR(100),
     warehouseAddress VARCHAR(255),
-    capacity INT
+    inventoryCount INT,
+    capacity INT,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE Inventory (
