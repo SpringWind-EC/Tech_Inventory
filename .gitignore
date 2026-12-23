@@ -1,6 +1,7 @@
 # Local configuration
 .env
 .env.*
+/server/.env.local
 !.env.example
 *.local
 /server/src/main/resources/application-local.properties
