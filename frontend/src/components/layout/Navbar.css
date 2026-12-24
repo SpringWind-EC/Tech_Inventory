@@ -1,0 +1,35 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 32px;
+    background: #fff;
+    border-bottom: 2px solid #222;
+}
+
+.navbar-logo {
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 2px solid #222;
+    padding: 8px 14px;
+}
+
+/* Navbar links */
+.navbar-links {
+    display: flex;
+    gap: 8px;
+    flex: 1
+}
+
+/* Navbar links end */
+.navbar a {
+    padding: 10px 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+.navbar a.active {
+    background: #222;
+    color: #fff;
+}
