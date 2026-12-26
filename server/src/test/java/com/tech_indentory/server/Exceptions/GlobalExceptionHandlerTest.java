@@ -15,7 +15,7 @@ class GlobalExceptionHandlerTest {
     private GlobalExceptionHandler handler;
     private MockHttpServletRequest request;
 
-    // Runs before EACH test, so every test starts with fresh objects
+    // Runs before EACH test
     @BeforeEach
     void setUp() {
         handler = new GlobalExceptionHandler();
@@ -27,10 +27,10 @@ class GlobalExceptionHandlerTest {
         // Arrange: set up the input
         ResourceNotFoundException ex = new ResourceNotFoundException("Warehouse 7 not found");
 
-        // Act: call the method we're testing
+        // Act: 
         ResponseEntity<ApiError> response = handler.handleNotFound(ex, request);
 
-        // Assert: check the result
+        // Assert: 
         assertEquals(404, response.getStatusCode().value());
 
         ApiError body = response.getBody();
@@ -38,6 +38,28 @@ class GlobalExceptionHandlerTest {
         assertEquals(404, body.status());
         assertEquals("Not Found", body.error());
         assertEquals("Warehouse 7 not found", body.message());
+        assertEquals("/api/warehouses/7", body.path());
+        assertNotNull(body.timestamp());
+        assertNull(body.validationErrors());
+    }
+
+
+    @Test
+    void handleConflict_retruns409WithMessageAndPath() {
+        //Assert
+        ConflictException ex = new ConflictException("Conflict occurred");
+
+        // Act:
+        ResponseEntity<ApiError> response = handler.handleConflict(ex, request);
+
+        // Assert:
+        assertEquals(409, response.getStatusCode().value());
+
+        ApiError body = response.getBody();
+        assertNotNull(body);
+        assertEquals(409, body.status());
+        assertEquals("Conflict", body.error());
+        assertEquals("Conflict occurred", body.message());
         assertEquals("/api/warehouses/7", body.path());
         assertNotNull(body.timestamp());
         assertNull(body.validationErrors());
