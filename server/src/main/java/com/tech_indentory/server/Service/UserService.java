@@ -10,7 +10,10 @@ import org.springframework.stereotype.Service;
 
 import com.tech_indentory.server.DAO.UserDAO;
 import com.tech_indentory.server.DTO.RegisterRequest;
+import com.tech_indentory.server.DTO.UpdateProfileRequest;
 import com.tech_indentory.server.DTO.UserResponse;
+import com.tech_indentory.server.Exceptions.ConflictException;
+import com.tech_indentory.server.Exceptions.ResourceNotFoundException;
 import com.tech_indentory.server.Models.Role;
 import com.tech_indentory.server.Models.Users;
 
@@ -103,6 +106,37 @@ public class UserService {
         public DuplicateAccountException() {
             super("Username or email already exists");
         }
+    }
+
+    // Method to update a user profile
+    public UserResponse updateProfile(String username, UpdateProfileRequest request) {
+
+        // Locate user
+        Users user = userDAO.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        String name = request.name().strip();
+        String email = request.email().strip();
+
+        // Check for duplicates
+        boolean emailChanged = !email.equalsIgnoreCase(user.getEmail());
+        if (emailChanged && userDAO.existsByEmail(email)) {
+            throw new ConflictException("Email is already in use");
+        }
+
+        // Update
+        user.setName(name);
+        user.setEmail(email);
+
+        try {
+            Users saved = userDAO.saveAndFlush(user);
+            return toUserResponse(saved);
+        
+        } catch (DataIntegrityViolationException exception) {
+            throw new ConflictException("Email is already in use");
+        }
+        
+        
     }
 }
 
