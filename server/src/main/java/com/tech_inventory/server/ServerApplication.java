@@ -1,4 +1,4 @@
-package com.tech_indentory.server;
+package com.tech_inventory.server;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

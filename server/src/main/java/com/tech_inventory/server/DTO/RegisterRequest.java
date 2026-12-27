@@ -1,4 +1,4 @@
-package com.tech_indentory.server.DTO;
+package com.tech_inventory.server.DTO;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

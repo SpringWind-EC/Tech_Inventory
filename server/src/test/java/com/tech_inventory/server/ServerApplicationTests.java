@@ -1,4 +1,4 @@
-package com.tech_indentory.server;
+package com.tech_inventory.server;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

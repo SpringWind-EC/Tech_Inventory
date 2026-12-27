@@ -1,4 +1,4 @@
-package com.tech_indentory.server.Models;
+package com.tech_inventory.server.Models;
 
 import java.time.LocalDateTime;
 
