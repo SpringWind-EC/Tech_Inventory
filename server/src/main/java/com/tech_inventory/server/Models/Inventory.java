@@ -1,15 +1,17 @@
 package com.tech_inventory.server.Models;
 
+
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,13 +34,14 @@ public class Inventory {
     private Integer quantity;
     private String description;
     private String type;
-    private Double price;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @UpdateTimestamp
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "warehouse_id", referencedColumnName = "id", nullable = false)
+    @Column(name = "warehouse_id")
     private Integer warehouseId;
 
 }
