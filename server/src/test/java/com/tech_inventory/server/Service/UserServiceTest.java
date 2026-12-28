@@ -96,7 +96,7 @@ public class UserServiceTest {
         when(userDAO.findByUsername("flash")).thenReturn(Optional.of(flash));
         when(userDAO.existsByEmail("taken@example.com")).thenReturn(true);
 
-        //Act
+
         UpdateProfileRequest request = new UpdateProfileRequest("Flash", "taken@example.com");
 
         //Assert
