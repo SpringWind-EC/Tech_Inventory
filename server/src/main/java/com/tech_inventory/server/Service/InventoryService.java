@@ -14,10 +14,9 @@ public class InventoryService {
 
     private final InventoryDAO inventoryDAO;
 
-    public InventoryService(InventoryDAO inventoryDAO){
+    public InventoryService(InventoryDAO inventoryDAO) {
         this.inventoryDAO = inventoryDAO;
     }
-
 
     public List<Inventory> getInventoryByWarehouseId(
             Integer warehouseId) {
@@ -25,8 +24,15 @@ public class InventoryService {
         return inventoryDAO.findByWarehouseId(warehouseId);
     }
 
-
     public InventoryResponse addInventory(InventoryRequest request) {
+
+        if (request.quantity() < 0) {
+            throw new UpdateInventoryException("Quantity cannot be negative");
+        }
+
+        if (request.price().compareTo(java.math.BigDecimal.ZERO) < 0) {
+            throw new UpdateInventoryException("Price cannot be negative");
+        }
 
         Inventory newInventory = new Inventory();
         newInventory.setProductName(request.productName());
@@ -42,19 +48,56 @@ public class InventoryService {
         } catch (Exception e) {
             throw new RuntimeException("Error adding inventory", e);
         }
-        
+
+    }
+
+    public InventoryResponse updateInventory(InventoryRequest request, Integer id) {
+
+        Inventory existingInventory = inventoryDAO.findById(id)
+                .orElseThrow(() -> new RuntimeException("Inventory not found"));
+
+        if (!existingInventory.getWarehouseId().equals(request.warehouseId())) {
+            throw new UpdateInventoryException("Warehouse ID cannot be changed");
+        }
+
+        if (request.quantity() < 0) {
+            throw new UpdateInventoryException("Quantity cannot be negative");
+        }
+
+        if (request.price().compareTo(java.math.BigDecimal.ZERO) < 0) {
+            throw new UpdateInventoryException("Price cannot be negative");
+        }
+
+        existingInventory.setProductName(request.productName());
+        existingInventory.setQuantity(request.quantity());
+        existingInventory.setDescription(request.description());
+        existingInventory.setType(request.type());
+        existingInventory.setPrice(request.price());
+        existingInventory.setWarehouseId(request.warehouseId());
+
+        try {
+            inventoryDAO.save(existingInventory);
+            return toInventoryResponse(existingInventory);
+        } catch (Exception e) {
+            throw new RuntimeException("Error updating inventory", e);
+        }
     }
 
     private InventoryResponse toInventoryResponse(Inventory inventory) {
 
         return new InventoryResponse(
-    inventory.getId(),
-    inventory.getProductName(),
-    inventory.getQuantity(),
-    inventory.getDescription(),
-    inventory.getType(),
-    inventory.getPrice(),
-    inventory.getWarehouseId()
-        );
+                inventory.getId(),
+                inventory.getProductName(),
+                inventory.getQuantity(),
+                inventory.getDescription(),
+                inventory.getType(),
+                inventory.getPrice(),
+                inventory.getWarehouseId());
+    }
+
+    public static class UpdateInventoryException extends RuntimeException {
+        public UpdateInventoryException(String message) {
+            super(message);
+        }
     }
 }
