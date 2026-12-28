@@ -1,6 +1,6 @@
-package com.tech_indentory.server.DTO;
+package com.tech_inventory.server.DTO;
 
-import com.tech_indentory.server.Models.Role;
+import com.tech_inventory.server.Models.Role;
 
 public record UserResponse (
     Integer id,

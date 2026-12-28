@@ -1,9 +1,9 @@
-package com.tech_indentory.server.Controller;
+package com.tech_inventory.server.Controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.tech_indentory.server.DAO.UserDAO;
+import com.tech_inventory.server.DAO.UserDAO;
 
 @RestController
 @RequestMapping("/api/users")

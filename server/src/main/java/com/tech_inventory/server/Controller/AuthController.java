@@ -1,4 +1,4 @@
-package com.tech_indentory.server.Controller;
+package com.tech_inventory.server.Controller;
 
 import java.security.Principal;
 import java.util.Map;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.tech_indentory.server.DTO.RegisterRequest;
-import com.tech_indentory.server.DTO.UserResponse;
-import com.tech_indentory.server.Service.UserService;
-import com.tech_indentory.server.Service.UserService.DuplicateAccountException;
+import com.tech_inventory.server.DTO.RegisterRequest;
+import com.tech_inventory.server.DTO.UserResponse;
+import com.tech_inventory.server.Service.UserService;
+import com.tech_inventory.server.Service.UserService.DuplicateAccountException;
 
 import jakarta.validation.Valid;
 

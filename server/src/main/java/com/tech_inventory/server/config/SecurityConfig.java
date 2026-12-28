@@ -1,4 +1,4 @@
-package com.tech_indentory.server.config;
+package com.tech_inventory.server.config;
 
 import javax.sql.DataSource;
 

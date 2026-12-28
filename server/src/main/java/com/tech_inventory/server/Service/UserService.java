@@ -1,4 +1,4 @@
-package com.tech_indentory.server.Service;
+package com.tech_inventory.server.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
@@ -8,11 +8,11 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.tech_indentory.server.DAO.UserDAO;
-import com.tech_indentory.server.DTO.RegisterRequest;
-import com.tech_indentory.server.DTO.UserResponse;
-import com.tech_indentory.server.Models.Role;
-import com.tech_indentory.server.Models.Users;
+import com.tech_inventory.server.DAO.UserDAO;
+import com.tech_inventory.server.DTO.RegisterRequest;
+import com.tech_inventory.server.DTO.UserResponse;
+import com.tech_inventory.server.Models.Role;
+import com.tech_inventory.server.Models.Users;
 
 @Service
 public class UserService {

@@ -1,4 +1,4 @@
-package com.tech_indentory.server.Service;
+package com.tech_inventory.server.Service;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -6,8 +6,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.tech_indentory.server.DAO.UserDAO;
-import com.tech_indentory.server.Models.Users;
+import com.tech_inventory.server.DAO.UserDAO;
+import com.tech_inventory.server.Models.Users;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {

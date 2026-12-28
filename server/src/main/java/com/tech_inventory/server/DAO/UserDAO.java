@@ -1,10 +1,10 @@
-package com.tech_indentory.server.DAO;
+package com.tech_inventory.server.DAO;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.tech_indentory.server.Models.Users;
+import com.tech_inventory.server.Models.Users;
 
 public interface UserDAO extends JpaRepository<Users, Integer> {
 

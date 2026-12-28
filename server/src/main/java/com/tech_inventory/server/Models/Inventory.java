@@ -1,11 +1,14 @@
-package com.tech_indentory.server.Models;
+package com.tech_inventory.server.Models;
 
+
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,26 +19,29 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-
 @Entity
-@Table(name = "users")
+@Table(name = "inventory")
 @Getter
 @Setter
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class Users {
+public class Inventory {
+
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String username;
-    private String email;
-    @ToString.Exclude
-    private String password;
-    private String name;
+    private String productName;
+    private Integer quantity;
+    private String description;
+    private String type;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
 
-    @Enumerated(EnumType.STRING)
-    private Role role = Role.STAFF;
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+    @Column(name = "warehouse_id")
+    private Integer warehouseId;
+
 }
