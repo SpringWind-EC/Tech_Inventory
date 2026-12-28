@@ -8,7 +8,7 @@
         <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.tech_indentory</groupId>
+    <groupId>com.tech_inventory</groupId>
     <artifactId>server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name/>
