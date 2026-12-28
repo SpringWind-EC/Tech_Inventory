@@ -54,7 +54,8 @@ public class InventoryService {
     public InventoryResponse updateInventory(InventoryRequest request, Integer id) {
 
         Inventory existingInventory = inventoryDAO.findById(id)
-                .orElseThrow(() -> new RuntimeException("Inventory not found"));
+                .orElseThrow(() -> new InventoryNotFoundException(
+                        "Inventory not found"));
 
         if (!existingInventory.getWarehouseId().equals(request.warehouseId())) {
             throw new UpdateInventoryException("Warehouse ID cannot be changed");
@@ -83,6 +84,18 @@ public class InventoryService {
         }
     }
 
+    public void deleteInventory(Integer id) {
+        Inventory existingInventory = inventoryDAO.findById(id)
+                .orElseThrow(() -> new InventoryNotFoundException(
+                        "Inventory not found"));
+
+        try {
+            inventoryDAO.delete(existingInventory);
+        } catch (Exception e) {
+            throw new RuntimeException("Error deleting inventory", e);
+        }
+    }
+
     private InventoryResponse toInventoryResponse(Inventory inventory) {
 
         return new InventoryResponse(
@@ -97,6 +110,12 @@ public class InventoryService {
 
     public static class UpdateInventoryException extends RuntimeException {
         public UpdateInventoryException(String message) {
+            super(message);
+        }
+    }
+
+    public static class InventoryNotFoundException extends RuntimeException {
+        public InventoryNotFoundException(String message) {
             super(message);
         }
     }
