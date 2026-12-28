@@ -1,11 +1,11 @@
-import { Routes, Route } from "react-router-dom";
-import Layout from "./components/layout/Layout";
-import DashboardPage from "./pages/DashboardPage";
-import InventoryPage from "./pages/InventoryPage";
-import WarehousesPage from "./pages/WarehousesPage";
-import AboutPage from "./pages/AboutPage";
-import LoginPage from "./pages/LoginPage";
-import NotFoundPage from "./pages/NotFoundPage";
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/layout/Layout'
+import DashboardPage from './pages/DashboardPage'
+import InventoryPage from './pages/InventoryPage'
+import WarehousesPage from './pages/WarehousesPage'
+import AboutPage from './pages/AboutPage'
+import LoginPage from './pages/AuthPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
@@ -16,7 +16,7 @@ function App() {
       {/* Every route nested here renders inside Layout's <Outlet /> */}
       <Route element={<Layout />}>
         <Route path="/" element={<DashboardPage />} />
-  
+
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/warehouses" element={<WarehousesPage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -25,7 +25,7 @@ function App() {
       {/* "*" matches any URL that doesn't exist */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-  );
+  )
 }
 
-export default App;
+export default App
