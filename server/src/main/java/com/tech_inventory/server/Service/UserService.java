@@ -8,15 +8,14 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.tech_inventory.server.DAO.UserDAO;
+import com.tech_inventory.server.DTO.RegisterRequest;
 import com.tech_inventory.server.DTO.UpdateProfileRequest;
 import com.tech_inventory.server.DTO.UserResponse;
 import com.tech_inventory.server.Exceptions.ConflictException;
 import com.tech_inventory.server.Exceptions.ResourceNotFoundException;
-import com.tech_inventory.server.DAO.UserDAO;
-import com.tech_inventory.server.DTO.RegisterRequest;
 import com.tech_inventory.server.Models.Role;
 import com.tech_inventory.server.Models.Users;
-
 @Service
 public class UserService {
     
