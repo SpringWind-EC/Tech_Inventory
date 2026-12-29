@@ -1,5 +1,5 @@
-import type { Register } from 'react-router-dom'
 import api from './axiosInstance'
+import { type User } from '../AuthContext'
 
 type CsrfToken = {
   token: string
@@ -18,12 +18,19 @@ async function getCsrfToken() {
   return response.data
 }
 
-export async function login(username: string, password: string) {
+export async function login(
+  username: string,
+  password: string,
+  rememberMe: boolean,
+) {
   const csrf = await getCsrfToken()
   const data = new URLSearchParams()
 
-  data.append('username', username.toString())
-  data.append('password', password.toString())
+  data.append('username', username)
+  data.append('password', password)
+  if (rememberMe) {
+    data.append('remember-me', 'true')
+  }
 
   await api.post('/auth/login', data, {
     headers: {
@@ -41,5 +48,20 @@ export async function register(registerRequest: RegisterRequest) {
       [csrf.headerName]: csrf.token,
     },
   })
+  return response.data
+}
+
+export async function logout() {
+  const csrf = await getCsrfToken()
+
+  await api.post('/auth/logout', null, {
+    headers: {
+      [csrf.headerName]: csrf.token,
+    },
+  })
+}
+
+export async function getCurrentUser() {
+  const response = await api.get<User>('/auth/me')
   return response.data
 }

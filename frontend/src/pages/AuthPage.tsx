@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { Box, Button, TextField, Typography } from '@mui/material'
 import { Alert } from '@mui/material'
 
-import { login, register } from '../api/authApi'
+import { register } from '../api/authApi'
 import { getErrorMessage } from '../api/getErrorMessage'
+import { Checkbox, FormControlLabel } from '@mui/material'
+import { useAuth } from '../AuthContext'
 
 import axios from 'axios'
 
@@ -19,6 +21,8 @@ function LoginPage() {
   const [email, setEmail] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
+  const [rememberMe, setRememberMe] = useState(false)
+
   const [isLoginMode, setIsLoginMode] = useState(true)
 
   const [error, setError] = useState('')
@@ -32,6 +36,8 @@ function LoginPage() {
   const hasMinLength = password.length >= 6
 
   const passwordErrors: string[] = []
+
+  const { login } = useAuth()
 
   if (!hasMinLength) passwordErrors.push('At least 6 characters')
   if (!hasUpperCase) passwordErrors.push('One uppercase letter')
@@ -72,7 +78,7 @@ function LoginPage() {
 
     try {
       if (isLoginMode) {
-        await login(username, password)
+        await login(username, password, rememberMe)
         navigate('/')
       } else {
         await register({ username, password, email, name })
@@ -180,6 +186,18 @@ function LoginPage() {
         fullWidth
         required
       />
+
+      {isLoginMode && (
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+          }
+          label="Remember me"
+        />
+      )}
 
       {!isLoginMode && (
         <TextField
