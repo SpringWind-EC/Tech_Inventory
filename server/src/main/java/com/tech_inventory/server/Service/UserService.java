@@ -19,7 +19,7 @@ import com.tech_inventory.server.Models.Users;
 
 @Service
 public class UserService {
-    
+
     private final UserDAO userDAO;
     private final PasswordEncoder passwordEncoder;
 
@@ -28,27 +28,26 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public UserResponse register(RegisterRequest request){
+    public UserResponse register(RegisterRequest request) {
 
         String username = request.username().strip();
         String email = request.email().strip();
         String name = request.name().strip();
-        
-        if (username.length() < 3 ){
+
+        if (username.length() < 3) {
             throw new IllegalArgumentException("Username must be longer than 3 characters");
         }
 
         if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new IllegalArgumentException(
-                    "Password exceeds the 72-byte limit"
-            );
+                    "Password exceeds the 72-byte limit");
         }
 
-        if(userDAO.existsByUsername(username)){
+        if (userDAO.existsByUsername(username)) {
             throw new DuplicateAccountException();
         }
-        
-        if(userDAO.existsByEmail(email)){
+
+        if (userDAO.existsByEmail(email)) {
             throw new DuplicateAccountException();
         }
 
@@ -59,18 +58,16 @@ public class UserService {
         user.setName(name);
         user.setRole(Role.STAFF);
 
-        String hashedPassword =
-                passwordEncoder.encode(request.password());
+        String hashedPassword = passwordEncoder.encode(request.password());
         user.setPassword(hashedPassword);
 
-
-        try{
+        try {
 
             Users savedUser = userDAO.saveAndFlush(user);
 
             return toUserResponse(savedUser);
-        }catch(DataIntegrityViolationException exception){
-            
+        } catch (DataIntegrityViolationException exception) {
+
             if (exception.getMostSpecificCause() instanceof SQLException sql
                     && "23505".equals(sql.getSQLState())) {
 
@@ -80,9 +77,7 @@ public class UserService {
             throw exception;
         }
 
-        
     }
-
 
     public Optional<UserResponse> getCurrentUser(String username) {
 
@@ -97,9 +92,9 @@ public class UserService {
                 user.getUsername(),
                 user.getEmail(),
                 user.getName(),
-                user.getRole()
-        );
+                user.getRole());
     }
+
     public static class DuplicateAccountException
             extends RuntimeException {
 
