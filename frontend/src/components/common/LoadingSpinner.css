@@ -22,7 +22,7 @@
 }
 
 
-/* For users who turnewd off animation, hide spinner */
+/* For users who turned off animation, hide spinner */
 @media (prefers-reduced-motion: reduce) {
     .spinner {
         animation: none;

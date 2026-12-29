@@ -12,7 +12,7 @@ function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
         <div className="error-message" role="alert">
             <p>{message}</p>
             {onRetry && (
-                <button onClick={onRetry}>
+                <button type="button" onClick={onRetry}>
                     Try Again
                 </button>
             )}
