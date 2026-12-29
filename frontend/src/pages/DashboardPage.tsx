@@ -36,7 +36,6 @@ function DashboardPage() {
     return (
         <div>
             <h1>Dashboard</h1>
-
             {loading && <LoadingSpinner message="Loading your dashboard..." />}
             {error && <ErrorMessage message={error} onRetry={loadUser} />}
             {!loading && !error && user && <p>Welcome, {user.name}!</p>}
