@@ -2,6 +2,7 @@ package com.tech_inventory.server.Service;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.tech_inventory.server.DAO.InventoryDAO;
@@ -12,11 +13,8 @@ import com.tech_inventory.server.Models.Inventory;
 @Service
 public class InventoryService {
 
-    private final InventoryDAO inventoryDAO;
-
-    public InventoryService(InventoryDAO inventoryDAO) {
-        this.inventoryDAO = inventoryDAO;
-    }
+    @Autowired
+    private InventoryDAO inventoryDAO;
 
     public List<Inventory> getInventoryByWarehouseId(
             Integer warehouseId) {

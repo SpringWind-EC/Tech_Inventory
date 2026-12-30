@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Box, Button, TextField, Typography } from '@mui/material'
+import { Checkbox, FormControlLabel } from '@mui/material'
+import ButtonGroup from '@mui/material/ButtonGroup'
 import { Alert } from '@mui/material'
 
 import { register } from '../api/authApi'
 import { getErrorMessage } from '../api/getErrorMessage'
-import { Checkbox, FormControlLabel } from '@mui/material'
+
 import { useAuth } from '../AuthContext'
 
 import axios from 'axios'
@@ -118,14 +120,32 @@ function LoginPage() {
 
       {success && <Alert severity="success">{success}</Alert>}
 
-      <Button
-        type="button"
-        onClick={() => setIsLoginMode((prev) => !prev)}
-        variant="contained"
+      <ButtonGroup
         fullWidth
+        disableElevation
+        disabled={loading}
+        aria-label="Authentication mode"
+        sx={{ mt: 2, mb: 2 }}
       >
-        {isLoginMode ? 'Login' : 'Register'}
-      </Button>
+        <Button
+          type="button"
+          variant={isLoginMode ? 'contained' : 'outlined'}
+          onClick={() => setIsLoginMode(true)}
+          aria-pressed={isLoginMode}
+        >
+          Login
+        </Button>
+
+        <Button
+          type="button"
+          variant={!isLoginMode ? 'contained' : 'outlined'}
+          onClick={() => setIsLoginMode(false)}
+          aria-pressed={!isLoginMode}
+        >
+          Register
+        </Button>
+      </ButtonGroup>
+
       {!isLoginMode && (
         <TextField
           label="Name"
@@ -202,6 +222,7 @@ function LoginPage() {
       {!isLoginMode && (
         <TextField
           label="Confirm Password"
+          type="password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           error={confirmPassword.length > 0 && confirmPassword !== password}
