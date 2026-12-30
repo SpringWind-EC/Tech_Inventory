@@ -14,5 +14,5 @@ public record ApiError(
     String path,
     Map<String, String> validationErrors
 ) {
-    
+
 }
