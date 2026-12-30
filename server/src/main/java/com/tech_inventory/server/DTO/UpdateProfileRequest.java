@@ -11,7 +11,7 @@ public record UpdateProfileRequest(
     @NotBlank(message="Name is required")
     @Size(max=100, message="Name must be 100 characters or fewer")
     String name,
-    
+
     @NotBlank(message="Email is required")
     @Email(message="Email must be valid")
     @Size(max=100, message="Email must be 100 characters or fewer")

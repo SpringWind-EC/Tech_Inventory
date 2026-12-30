@@ -34,10 +34,10 @@ class GlobalExceptionHandlerTest {
         // Arrange: set up the input
         ResourceNotFoundException ex = new ResourceNotFoundException("Warehouse 7 not found");
 
-        // Act: 
+        // Act:
         ResponseEntity<ApiError> response = handler.handleNotFound(ex, request);
 
-        // Assert: 
+        // Assert:
         assertEquals(404, response.getStatusCode().value());
 
         ApiError body = response.getBody();
