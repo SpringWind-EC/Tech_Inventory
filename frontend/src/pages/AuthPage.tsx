@@ -112,7 +112,7 @@ function LoginPage() {
       sx={{ width: 350, mx: 'auto', mt: 10 }}
       onSubmit={handleSubmit}
     >
-      <Typography variant="h4" align="center">
+      <Typography variant="h4" align="center" sx={{ fontWeight: 'bold' }}>
         {isLoginMode ? 'Login' : 'Sign Up'}
       </Typography>
 

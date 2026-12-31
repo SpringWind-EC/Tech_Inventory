@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import './Navbar.css'
+//import './Navbar.css'
 
 import { AppBar, Toolbar, Typography, Stack, Button } from '@mui/material'
 
@@ -15,7 +15,7 @@ function Navbar() {
   }
 
   return (
-    <AppBar position="static" color="default" elevation={1}>
+    <AppBar position="static" color="inherit" elevation={1}>
       <Toolbar sx={{ gap: 3 }}>
         <Typography variant="h6" sx={{ fontWeight: 800 }}>
           TECH INVENTORY
@@ -51,7 +51,7 @@ function Navbar() {
             component={NavLink}
             to="/login"
             color="inherit"
-            sx={{ flexGrow: 0.05, bgcolor: '#9fb7fa' }}
+            sx={{ flexGrow: 0.05, bgcolor: '#b0f7f7' }}
           >
             {' '}
             Login{' '}

@@ -8,7 +8,7 @@ function Layout() {
   return (
     <>
       <Navbar />
-      <Container component="main" maxWidth="lg" sx={{ py: 2 }}>
+      <Container component="main" maxWidth={false} sx={{ py: 2 }}>
         <Outlet />
       </Container>
     </>
