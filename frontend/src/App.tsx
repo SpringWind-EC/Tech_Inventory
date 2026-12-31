@@ -6,6 +6,7 @@ import WarehousesPage from './pages/WarehousesPage'
 import AboutPage from './pages/AboutPage'
 import LoginPage from './pages/AuthPage'
 import NotFoundPage from './pages/NotFoundPage'
+import InventoryItemPage from './pages/InventoryItemPage'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/" element={<DashboardPage />} />
 
         <Route path="/inventory" element={<InventoryPage />} />
+        <Route path="/inventory/:id" element={<InventoryItemPage />} />
         <Route path="/warehouses" element={<WarehousesPage />} />
         <Route path="/about" element={<AboutPage />} />
       </Route>
