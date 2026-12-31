@@ -8,7 +8,7 @@ import { Alert } from '@mui/material'
 import { register } from '../api/authApi'
 import { getErrorMessage } from '../api/getErrorMessage'
 
-import { useAuth } from '../AuthContext'
+import { useAuth } from '../provider/AuthContext'
 
 import axios from 'axios'
 

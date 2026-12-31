@@ -1,9 +1,9 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import './Navbar.css'
 
-import Button from '@mui/material/Button'
+import { AppBar, Toolbar, Typography, Stack, Button } from '@mui/material'
 
-import { useAuth } from '../../AuthContext'
+import { useAuth } from '../../provider/AuthContext'
 
 function Navbar() {
   const { isLoggedIn, logout } = useAuth()
@@ -15,23 +15,54 @@ function Navbar() {
   }
 
   return (
-    <header className="navbar">
-      <div className="navbar-logo">TECH INVENTORY</div>
-      <nav className="navbar-links">
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/inventory">Inventory</NavLink>
-        <NavLink to="/warehouses">Warehouse</NavLink>
-        <NavLink to="/about">About</NavLink>
-      </nav>
+    <AppBar position="static" color="default" elevation={1}>
+      <Toolbar sx={{ gap: 3 }}>
+        <Typography variant="h6" sx={{ fontWeight: 800 }}>
+          TECH INVENTORY
+        </Typography>
+        <Stack
+          component="nav"
+          direction={'row'}
+          spacing={1}
+          sx={{
+            flexGrow: 1,
+            '& .active': {
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+            },
+          }}
+        >
+          <Button component={NavLink} to="/" color="inherit">
+            Home
+          </Button>
+          <Button component={NavLink} to="/inventory" color="inherit">
+            Inventory
+          </Button>
+          <Button component={NavLink} to="/warehouses" color="inherit">
+            Warehouse
+          </Button>
+          <Button component={NavLink} to="/about" color="inherit">
+            About Us
+          </Button>
+        </Stack>
 
-      {!isLoggedIn ? (
-        <NavLink to="/login">Login</NavLink>
-      ) : (
-        <Button variant="outlined" color="error" onClick={handleLogout}>
-          Logout
-        </Button>
-      )}
-    </header>
+        {!isLoggedIn ? (
+          <Button
+            component={NavLink}
+            to="/login"
+            color="inherit"
+            sx={{ flexGrow: 0.05, bgcolor: '#9fb7fa' }}
+          >
+            {' '}
+            Login{' '}
+          </Button>
+        ) : (
+          <Button variant="outlined" color="error" onClick={handleLogout}>
+            Logout
+          </Button>
+        )}
+      </Toolbar>
+    </AppBar>
   )
 }
 

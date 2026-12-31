@@ -1,5 +1,5 @@
 import api from './axiosInstance'
-import { type User } from '../AuthContext'
+import { type User } from '../provider/AuthContext'
 
 type CsrfToken = {
   token: string

@@ -1,17 +1,18 @@
-import { Outlet } from 'react-router-dom';
-import Navbar from './Navbar';
+import { Outlet } from 'react-router-dom'
+import Navbar from './Navbar'
 //import './Layout.css';
 
+import { Container } from '@mui/material'
 
 function Layout() {
-    return (
-        <>
-        <Navbar />
-        <main className="page-content">
-            <Outlet />
-        </main>
-        </>
-    );
+  return (
+    <>
+      <Navbar />
+      <Container component="main" maxWidth="lg" sx={{ py: 2 }}>
+        <Outlet />
+      </Container>
+    </>
+  )
 }
 
-export default Layout;
+export default Layout

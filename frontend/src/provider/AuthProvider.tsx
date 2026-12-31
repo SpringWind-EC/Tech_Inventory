@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AuthContext, type User } from './AuthContext'
-import * as authApi from './api/authApi'
+import * as authApi from '../api/authApi'
 import axios from 'axios'
-import ErrorMessage from './components/common/ErrorMessage'
-import LoadingSpinner from './components/common/LoadingSpinner'
+import ErrorMessage from '../components/common/ErrorMessage'
+import LoadingSpinner from '../components/common/LoadingSpinner'
 
 function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -32,7 +32,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
   async function login(
     username: string,
     password: string,
-    rememberMe: boolean
+    rememberMe: boolean,
   ) {
     await authApi.login(username, password, rememberMe)
 
