@@ -9,12 +9,25 @@ import com.tech_inventory.server.DAO.InventoryDAO;
 import com.tech_inventory.server.DTO.InventoryRequest;
 import com.tech_inventory.server.DTO.InventoryResponse;
 import com.tech_inventory.server.Models.Inventory;
+import com.tech_inventory.server.Exceptions.ResourceNotFoundException;
+
+import java.util.ArrayList;
 
 @Service
 public class InventoryService {
 
     @Autowired
     private InventoryDAO inventoryDAO;
+
+    public List<InventoryResponse> getAllInventory() {
+        List<Inventory> items = inventoryDAO.findAll();
+        List<InventoryResponse> responses = new ArrayList<>();
+
+        for (Inventory item : items) {
+            responses.add(toInventoryResponse(item));
+        }
+        return responses;
+    }
 
     public List<Inventory> getInventoryByWarehouseId(
             Integer warehouseId) {
@@ -52,8 +65,7 @@ public class InventoryService {
     public InventoryResponse updateInventory(InventoryRequest request, Integer id) {
 
         Inventory existingInventory = inventoryDAO.findById(id)
-                .orElseThrow(() -> new InventoryNotFoundException(
-                        "Inventory not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Inventory not found"));
 
         if (!existingInventory.getWarehouseId().equals(request.warehouseId())) {
             throw new UpdateInventoryException("Warehouse ID cannot be changed");
@@ -84,8 +96,7 @@ public class InventoryService {
 
     public void deleteInventory(Integer id) {
         Inventory existingInventory = inventoryDAO.findById(id)
-                .orElseThrow(() -> new InventoryNotFoundException(
-                        "Inventory not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Inventory not found"));
 
         try {
             inventoryDAO.delete(existingInventory);
