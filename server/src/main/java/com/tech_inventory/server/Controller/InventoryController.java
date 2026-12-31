@@ -39,6 +39,11 @@ public class InventoryController {
                 inventoryService.getInventoryByWarehouseId(warehouseId));
     }
 
+    @GetMapping
+    public ResponseEntity<List<InventoryResponse>> getAllInventory() {
+        return ResponseEntity.ok(inventoryService.getAllInventory());
+    }
+
     @PostMapping("/add")
     public ResponseEntity<InventoryResponse> addInventory(
             @RequestBody InventoryRequest inventoryRequest) {
@@ -71,5 +76,6 @@ public class InventoryController {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of("message", exception.getMessage()));
     }
+
 
 }
