@@ -1,10 +1,16 @@
+import { Stack, Typography } from '@mui/material'
+
 function WarehousesPage() {
-    return (
-        <div>
-            <h1>Warehouses Page</h1>
-            <p>This is the warehouses page</p>
-        </div>
-    );
+  return (
+    <Stack spacing={2}>
+      <Typography variant="h4" component="h1">
+        Warehouses Page
+      </Typography>
+      <Typography variant="body1">
+        This is the warehouses page
+      </Typography>
+    </Stack>
+  )
 }
 
-export default WarehousesPage;
+export default WarehousesPage

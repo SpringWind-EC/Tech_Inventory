@@ -1,10 +1,16 @@
+import { Stack, Typography } from '@mui/material'
+
 function InventoryPage() {
-    return (
-        <div>
-            <h1>Inventory Page</h1>
-            <p>This is the inventory page</p>
-        </div>
-    );
+  return (
+    <Stack spacing={2}>
+      <Typography variant="h4" component="h1">
+        Inventory Page
+      </Typography>
+      <Typography variant="body1">
+        This is the inventory page
+      </Typography>
+    </Stack>
+  )
 }
 
-export default InventoryPage;
+export default InventoryPage

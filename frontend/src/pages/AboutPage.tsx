@@ -1,10 +1,16 @@
+import { Stack, Typography } from '@mui/material'
+
 function AboutPage() {
-    return (
-        <div>
-            <h1>About Page</h1>
-            <p>This is the about page of the Tech Inventory application.</p>
-        </div>
-    );
+  return (
+    <Stack spacing={2}>
+      <Typography variant="h4" component="h1">
+        About Page
+      </Typography>
+      <Typography variant="body1">
+        This is the about page of the Tech Inventory application.
+      </Typography>
+    </Stack>
+  )
 }
 
-export default AboutPage;
+export default AboutPage
