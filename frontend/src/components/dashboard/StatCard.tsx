@@ -6,8 +6,7 @@ import Typography from '@mui/material/Typography';
 type StatCardProps = {
     label: string
     value: string | number
-    //TODO: add optional 'highlight' prop (boolean)
-    highlight?: Boolean
+    highlight?: boolean
 }
 
 function StatCard({ label, value, highlight }: StatCardProps) {
